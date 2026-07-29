@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruchi Rasoi | Fine Odia Dining, Bhubaneswar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f0c0a;
+    --bg-deep:#080706;
+    --gold:#d4a24e;
+    --gold-light:#f3d599;
+    --maroon:#8b1e3b;
+    --maroon-light:#b23a56;
+    --cream:#f5ecd9;
+    --cream-dim:#cfc4ac;
+    --glass:rgba(255,255,255,0.055);
+    --glass-strong:rgba(255,255,255,0.09);
+    --glass-border:rgba(245,236,217,0.16);
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(1200px 700px at 15% -10%, rgba(139,30,59,0.35), transparent 60%),
+      radial-gradient(1000px 600px at 110% 10%, rgba(212,162,78,0.15), transparent 55%),
+      var(--bg);
+    color:var(--cream);
+    font-family:'Poppins',sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Cormorant Garamond',serif;font-weight:600;letter-spacing:.02em;}
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  .eyebrow{
+    font-family:'Poppins',sans-serif;font-size:.72rem;letter-spacing:.32em;
+    text-transform:uppercase;color:var(--gold);font-weight:500;
+  }
+  .container{max-width:1180px;margin:0 auto;padding:0 28px;}
+  ::selection{background:var(--maroon);color:var(--cream);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- PRELOADER ---------- */
+  #preloader{
+    position:fixed;inset:0;background:var(--bg-deep);z-index:9999;
+    display:flex;align-items:center;justify-content:center;
+    transition:opacity .8s var(--ease), visibility .8s var(--ease);
+  }
+  #preloader.hide{opacity:0;visibility:hidden;pointer-events:none;}
+  #preloader svg{width:64px;height:64px;animation:spin 2.2s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* ---------- WHEEL MOTIF ---------- */
+  .wheel-line{stroke:var(--gold);stroke-width:1;opacity:.85;}
+  .wheel-rim{fill:none;stroke:var(--gold);stroke-width:2;}
+  .wheel-hub{fill:var(--gold);}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:500;
+    padding:26px 0;transition:all .5s var(--ease);
+  }
+  nav .container{display:flex;align-items:center;justify-content:space-between;}
+  nav .bar-bg{
+    position:absolute;inset:0;
+    background:rgba(15,12,10,0);
+    backdrop-filter:blur(0px);
+    border-bottom:1px solid transparent;
+    transition:all .5s var(--ease);
+    z-index:-1;
+  }
+  nav.scrolled{padding:14px 0;}
+  nav.scrolled .bar-bg{
+    background:rgba(15,12,10,0.55);
+    backdrop-filter:blur(18px) saturate(140%);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    border-bottom:1px solid var(--glass-border);
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-size:1.4rem;letter-spacing:.03em;}
+  .logo svg{width:30px;height:30px;flex-shrink:0;}
+  .logo span.sub{display:block;font-family:'Poppins';font-size:.6rem;letter-spacing:.28em;color:var(--gold);font-weight:400;text-transform:uppercase;}
+  .nav-links{display:flex;gap:38px;font-size:.85rem;letter-spacing:.04em;}
+  .nav-links a{position:relative;padding:4px 0;opacity:.85;transition:opacity .3s;}
+  .nav-links a::after{
+    content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);
+    transition:width .4s var(--ease);
+  }
+  .nav-links a:hover{opacity:1;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    padding:10px 22px;border:1px solid var(--gold);border-radius:30px;
+    font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;
+    background:var(--glass);backdrop-filter:blur(6px);
+    transition:all .4s var(--ease);
+  }
+  .nav-cta:hover{background:var(--gold);color:var(--bg-deep);box-shadow:0 0 24px rgba(212,162,78,.5);}
+  .nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:600;}
+  .nav-toggle span{width:24px;height:1.5px;background:var(--cream);transition:all .3s;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;z-index:-3;
+  }
+  .hero-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);}
+  .hero-bg::after{
+    content:'';position:absolute;inset:0;
+    background:
+      linear-gradient(180deg, rgba(8,7,6,.55) 0%, rgba(8,7,6,.35) 40%, rgba(8,7,6,.92) 100%),
+      linear-gradient(90deg, rgba(8,7,6,.75) 0%, rgba(8,7,6,.15) 55%);
+  }
+  .hero-wheel{
+    position:absolute;right:-90px;top:50%;transform:translateY(-50%);
+    width:520px;height:520px;opacity:.16;z-index:-2;
+    animation:spin 90s linear infinite;
+  }
+  .hero .container{position:relative;z-index:2;}
+  .hero-content{max-width:640px;padding-top:60px;}
+  .hero-content .eyebrow{
+    opacity:0;animation:fadeUp .9s var(--ease) .3s forwards;
+  }
+  .hero-content h1{
+    font-size:clamp(2.8rem,6.4vw,5.2rem);line-height:1.02;margin:18px 0 22px;
+    opacity:0;animation:fadeUp 1s var(--ease) .5s forwards;
+  }
+  .hero-content h1 em{font-style:italic;color:var(--gold-light);}
+  .typewrap{
+    min-height:1.6em;font-size:1.05rem;color:var(--cream-dim);margin-bottom:34px;
+    opacity:0;animation:fadeUp .9s var(--ease) .8s forwards;
+  }
+  #typewriter::after{
+    content:'';display:inline-block;width:2px;height:1.1em;background:var(--gold);
+    margin-left:3px;vertical-align:middle;animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:translateY(0);}}
+
+  .hero-ctas{display:flex;gap:18px;flex-wrap:wrap;opacity:0;animation:fadeUp 1s var(--ease) 1.05s forwards;}
+  .btn{
+    padding:15px 32px;border-radius:34px;font-size:.82rem;letter-spacing:.09em;
+    text-transform:uppercase;font-weight:500;cursor:pointer;border:none;
+    transition:all .45s var(--ease);position:relative;overflow:hidden;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--maroon),var(--maroon-light));color:var(--cream);}
+  .btn-primary::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(135deg,var(--gold),var(--gold-light));
+    opacity:0;transition:opacity .4s var(--ease);z-index:-1;
+  }
+  .btn-primary:hover{color:var(--bg-deep);box-shadow:0 8px 30px rgba(212,162,78,.35);}
+  .btn-primary:hover::before{opacity:1;}
+  .btn-ghost{
+    background:var(--glass);border:1px solid var(--glass-border);color:var(--cream);
+    backdrop-filter:blur(10px);
+  }
+  .btn-ghost:hover{background:var(--glass-strong);border-color:var(--gold);}
+
+  .scroll-cue{
+    position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    font-size:.65rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cream-dim);
+    opacity:0;animation:fadeUp 1s var(--ease) 1.4s forwards;
+  }
+  .scroll-cue .line{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:pulseLine 2s ease-in-out infinite;}
+  @keyframes pulseLine{0%,100%{opacity:.3;}50%{opacity:1;}}
+
+  /* ---------- REVEAL UTILITY ---------- */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease), transform .9s var(--ease);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .reveal-delay-1.in{transition-delay:.12s;}
+  .reveal-delay-2.in{transition-delay:.24s;}
+  .reveal-delay-3.in{transition-delay:.36s;}
+
+  section{padding:130px 0;position:relative;}
+  .section-head{max-width:600px;margin-bottom:64px;}
+  .section-head .eyebrow{margin-bottom:14px;display:block;}
+  .section-head h2{font-size:clamp(2.1rem,4vw,3rem);line-height:1.08;}
+  .section-head p{color:var(--cream-dim);margin-top:16px;font-size:.98rem;line-height:1.7;}
+
+  .divider-wheel{width:34px;height:34px;margin-bottom:20px;opacity:.9;}
+
+  /* ---------- GLASS CARD BASE ---------- */
+  .glass{
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    backdrop-filter:blur(16px) saturate(140%);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    border-radius:18px;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center;}
+  .about-imgwrap{position:relative;}
+  .about-imgwrap img{border-radius:20px;width:100%;height:520px;object-fit:cover;}
+  .about-float{
+    position:absolute;bottom:-38px;left:-38px;padding:26px 30px;
+    display:flex;gap:26px;
+  }
+  .about-float .stat h3{font-size:2.1rem;color:var(--gold-light);}
+  .about-float .stat span{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-dim);}
+  .about-text p{color:var(--cream-dim);line-height:1.85;margin-bottom:18px;font-size:1rem;}
+  .about-text h2{font-size:clamp(2rem,3.6vw,2.8rem);margin-bottom:24px;}
+
+  /* ---------- MENU ---------- */
+  .menu-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:50px;}
+  .tab-btn{
+    padding:11px 22px;border-radius:30px;font-size:.78rem;letter-spacing:.06em;
+    text-transform:uppercase;cursor:pointer;background:var(--glass);
+    border:1px solid var(--glass-border);transition:all .35s var(--ease);
+  }
+  .tab-btn.active,.tab-btn:hover{background:var(--maroon);border-color:var(--maroon);color:var(--cream);}
+  .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .menu-card{
+    padding:0;overflow:hidden;transition:transform .55s var(--ease), box-shadow .55s var(--ease), border-color .5s;
+    display:none;
+  }
+  .menu-card.show{display:block;animation:cardIn .6s var(--ease) forwards;}
+  @keyframes cardIn{from{opacity:0;transform:translateY(22px) scale(.98);}to{opacity:1;transform:translateY(0) scale(1);}}
+  .menu-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,.45);border-color:var(--gold);}
+  .menu-card .mc-img{height:190px;overflow:hidden;}
+  .menu-card .mc-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease);}
+  .menu-card:hover .mc-img img{transform:scale(1.1);}
+  .mc-body{padding:22px 22px 26px;}
+  .mc-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px;}
+  .mc-top h3{font-size:1.28rem;}
+  .mc-price{color:var(--gold-light);font-family:'Cormorant Garamond';font-size:1.15rem;font-weight:600;white-space:nowrap;}
+  .mc-body p{font-size:.86rem;color:var(--cream-dim);line-height:1.6;}
+  .mc-tag{
+    display:inline-block;margin-top:12px;font-size:.62rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--gold);border:1px solid rgba(212,162,78,.4);
+    padding:3px 10px;border-radius:20px;
+  }
+
+  /* ---------- GALLERY ---------- */
+  .gallery-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:130px;gap:14px;
+  }
+  .g-item{position:relative;overflow:hidden;border-radius:14px;cursor:pointer;}
+  .g-item:nth-child(1){grid-column:span 2;grid-row:span 2;}
+  .g-item:nth-child(4){grid-row:span 2;}
+  .g-item:nth-child(6){grid-column:span 2;}
+  .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease);}
+  .g-item:hover img{transform:scale(1.13);}
+  .g-item::after{
+    content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(8,7,6,.75));
+    opacity:0;transition:opacity .4s var(--ease);
+  }
+  .g-item:hover::after{opacity:1;}
+  .g-cap{
+    position:absolute;left:16px;bottom:14px;font-size:.78rem;letter-spacing:.06em;
+    opacity:0;transform:translateY(8px);transition:all .4s var(--ease);
+  }
+  .g-item:hover .g-cap{opacity:1;transform:translateY(0);}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testi-wrap{position:relative;max-width:760px;margin:0 auto;text-align:center;}
+  .testi-slide{display:none;padding:56px 50px;}
+  .testi-slide.active{display:block;animation:fadeUp .8s var(--ease);}
+  .testi-slide p{font-family:'Cormorant Garamond';font-style:italic;font-size:1.5rem;line-height:1.6;color:var(--cream);margin-bottom:26px;}
+  .testi-name{font-size:.82rem;letter-spacing:.06em;color:var(--gold-light);}
+  .testi-role{font-size:.7rem;color:var(--cream-dim);letter-spacing:.08em;text-transform:uppercase;margin-top:4px;}
+  .testi-dots{display:flex;gap:9px;justify-content:center;margin-top:28px;}
+  .tdot{width:8px;height:8px;border-radius:50%;background:var(--glass-border);cursor:pointer;transition:all .35s var(--ease);}
+  .tdot.active{background:var(--gold);width:26px;border-radius:6px;}
+
+  /* ---------- RESERVE ---------- */
+  .reserve-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:0;overflow:hidden;border-radius:22px;}
+  .reserve-info{
+    padding:60px 50px;background:linear-gradient(160deg,rgba(139,30,59,.5),rgba(15,12,10,.4));
+    position:relative;
+  }
+  .reserve-info h2{font-size:2.2rem;margin-bottom:18px;}
+  .reserve-info p{color:var(--cream-dim);line-height:1.8;margin-bottom:30px;font-size:.94rem;}
+  .info-row{display:flex;gap:14px;margin-bottom:20px;align-items:flex-start;}
+  .info-row svg{flex-shrink:0;width:18px;height:18px;margin-top:3px;color:var(--gold);}
+  .info-row .lbl{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:3px;}
+  .info-row .val{font-size:.88rem;color:var(--cream-dim);line-height:1.5;}
+  .reserve-form{padding:60px 50px;background:rgba(255,255,255,.03);}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+  .field{position:relative;}
+  .field label{
+    position:absolute;left:16px;top:15px;font-size:.85rem;color:var(--cream-dim);
+    pointer-events:none;transition:all .3s var(--ease);
+  }
+  .field input,.field select{
+    width:100%;padding:15px 16px;background:var(--glass);border:1px solid var(--glass-border);
+    border-radius:10px;color:var(--cream);font-family:'Poppins';font-size:.9rem;
+    transition:all .35s var(--ease);
+  }
+  .field input:focus,.field select:focus{outline:none;border-color:var(--gold);background:var(--glass-strong);box-shadow:0 0 0 4px rgba(212,162,78,.12);}
+  .field input:focus + label,.field input:not(:placeholder-shown) + label{
+    top:-9px;left:12px;font-size:.66rem;background:var(--bg-deep);padding:0 6px;color:var(--gold);letter-spacing:.06em;
+  }
+  .field select{color:var(--cream-dim);}
+  .submit-btn{width:100%;margin-top:8px;}
+  .form-success{
+    display:none;text-align:center;padding:30px 0;
+  }
+  .form-success.show{display:block;animation:fadeUp .6s var(--ease);}
+  .form-success svg{width:52px;height:52px;color:var(--gold);margin-bottom:14px;}
+
+  /* ---------- LOCATION ---------- */
+  .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:stretch;}
+  .loc-map{border-radius:20px;overflow:hidden;min-height:420px;border:1px solid var(--glass-border);filter:grayscale(.25) contrast(1.05);}
+  .loc-map iframe{width:100%;height:100%;min-height:420px;border:0;}
+  .loc-card{padding:44px;display:flex;flex-direction:column;justify-content:center;}
+  .loc-card h3{font-size:1.7rem;margin-bottom:20px;}
+  .hours-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--glass-border);font-size:.86rem;}
+  .hours-row span:first-child{color:var(--cream-dim);}
+  .hours-row span:last-child{color:var(--gold-light);}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:70px 0 30px;border-top:1px solid var(--glass-border);}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px;margin-bottom:60px;}
+  .foot-logo{display:flex;align-items:center;gap:10px;font-size:1.3rem;margin-bottom:16px;}
+  .foot-logo svg{width:26px;height:26px;}
+  footer p{color:var(--cream-dim);font-size:.86rem;line-height:1.7;max-width:320px;}
+  .foot-col h4{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;}
+  .foot-col a{display:block;font-size:.86rem;color:var(--cream-dim);margin-bottom:12px;transition:color .3s;}
+  .foot-col a:hover{color:var(--gold-light);}
+  .foot-bottom{
+    display:flex;justify-content:space-between;padding-top:26px;border-top:1px solid var(--glass-border);
+    font-size:.75rem;color:var(--cream-dim);flex-wrap:wrap;gap:12px;
+  }
+  .socials{display:flex;gap:14px;}
+  .socials a{
+    width:36px;height:36px;border-radius:50%;border:1px solid var(--glass-border);
+    display:flex;align-items:center;justify-content:center;transition:all .35s var(--ease);
+  }
+  .socials a:hover{border-color:var(--gold);background:var(--gold);color:var(--bg-deep);transform:translateY(-3px);}
+  .socials svg{width:15px;height:15px;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    .about-grid,.reserve-wrap,.loc-grid{grid-template-columns:1fr;}
+    .menu-grid{grid-template-columns:repeat(2,1fr);}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .g-item:nth-child(1){grid-column:span 2;}
+    .about-float{position:static;margin-top:20px;background:transparent;border:none;backdrop-filter:none;}
+  }
+  @media (max-width:720px){
+    .nav-links,.nav-cta{display:none;}
+    .nav-toggle{display:flex;}
+    .nav-links.mobile-open{
+      display:flex;position:fixed;inset:0;flex-direction:column;align-items:center;justify-content:center;
+      gap:34px;background:rgba(8,7,6,.97);backdrop-filter:blur(20px);font-size:1.3rem;z-index:400;
+    }
+    .menu-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .reserve-info,.reserve-form{padding:40px 26px;}
+    section{padding:90px 0;}
+    .foot-grid{grid-template-columns:1fr;gap:34px;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:110px;}
+  }
+</style>
+</head>
+<body>
+
+<div id="preloader">
+  <svg viewBox="0 0 100 100"><g id="preWheel"></g></svg>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="bar-bg"></div>
+  <div class="container">
+    <a href="#top" class="logo">
+      <svg viewBox="0 0 100 100"><g class="navWheel"></g></svg>
+      <span>Ruchi Rasoi<span class="sub">Odia Fine Dining</span></span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reserve">Reserve</a>
+      <a href="#location">Visit</a>
+    </div>
+    <a href="#reserve" class="nav-cta">Book a Table</a>
+    <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div id="top" class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=1800&auto=format&fit=crop" alt="Traditional Odia thali">
+  </div>
+  <svg class="hero-wheel" viewBox="0 0 100 100"><g id="heroWheel"></g></svg>
+  <div class="container">
+    <div class="hero-content">
+      <span class="eyebrow">Bhubaneswar &middot; Since the heart of Odisha</span>
+      <h1>Flavors carved from <em>Odisha's</em> own soil</h1>
+      <div class="typewrap"><span id="typewriter"></span></div>
+      <div class="hero-ctas">
+        <a href="#reserve" class="btn btn-primary">Reserve a Table</a>
+        <a href="#menu" class="btn btn-ghost">Explore the Menu</a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-imgwrap reveal">
+      <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?q=80&w=1200&auto=format&fit=crop" alt="Chef plating Odia cuisine">
+      <div class="about-float glass">
+        <div class="stat"><h3>18+</h3><span>Years of Craft</span></div>
+        <div class="stat"><h3>60+</h3><span>Odia Dishes</span></div>
+        <div class="stat"><h3>4.8</h3><span>Guest Rating</span></div>
+      </div>
+    </div>
+    <div class="about-text reveal reveal-delay-1">
+      <span class="eyebrow">Our Story</span>
+      <h2 style="margin-top:14px;">A table set with <em>tradition</em></h2>
+      <p>Ruchi Rasoi began as a single wood-fired kitchen in Kharvela Nagar, built on recipes carried through generations of Odia households — pakhala cooled at dawn, dalma simmered slow, and rasagola made fresh each morning.</p>
+      <p>Every dish on our table follows the rhythm of Odisha's own calendar of festivals and harvests, plated with a modern hand but never straying from the taste our grandmothers perfected.</p>
+      <a href="#menu" class="btn btn-ghost" style="margin-top:10px;display:inline-block;">Discover Our Menu</a>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="container">
+    <div class="section-head reveal">
+      <svg class="divider-wheel" viewBox="0 0 100 100"><g class="miniWheel"></g></svg>
+      <span class="eyebrow">Our Menu</span>
+      <h2>Dishes worth the journey</h2>
+      <p>From smoky Macha Ghanta to temple-style Kanika — every plate is cooked to order in small batches, the way it's meant to be.</p>
+    </div>
+
+    <div class="menu-tabs reveal">
+      <button class="tab-btn active" data-cat="all">All</button>
+      <button class="tab-btn" data-cat="starter">Starters</button>
+      <button class="tab-btn" data-cat="mains">Odia Mains</button>
+      <button class="tab-btn" data-cat="seafood">Seafood</button>
+      <button class="tab-btn" data-cat="dessert">Desserts</button>
+      <button class="tab-btn" data-cat="drinks">Beverages</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <svg class="divider-wheel" viewBox="0 0 100 100"><g class="miniWheel"></g></svg>
+      <span class="eyebrow">Gallery</span>
+      <h2>Inside Ruchi Rasoi</h2>
+    </div>
+    <div class="gallery-grid reveal reveal-delay-1">
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1600335895229-6e75511892c8?q=80&w=1000&auto=format&fit=crop" alt="Restaurant interior"><span class="g-cap">The Dining Hall</span></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?q=80&w=800&auto=format&fit=crop" alt="Curry preparation"><span class="g-cap">Macha Ghanta</span></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&w=800&auto=format&fit=crop" alt="Spices"><span class="g-cap">House Spice Blend</span></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=900&auto=format&fit=crop" alt="Table setting"><span class="g-cap">Evening Table</span></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=800&auto=format&fit=crop" alt="Indian food plating"><span class="g-cap">Chef's Plate</span></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1517244683847-7456b63c5969?q=80&w=1200&auto=format&fit=crop" alt="Candle lit dining"><span class="g-cap">Private Dining</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" style="padding-top:60px;">
+  <div class="container">
+    <div class="testi-wrap glass reveal">
+      <div class="testi-slide active">
+        <p>"The Dalma tasted exactly like my grandmother's — I haven't had that in twenty years. Ruchi Rasoi doesn't just serve food, it serves memory."</p>
+        <div class="testi-name">Ananya Mohapatra</div>
+        <div class="testi-role">Bhubaneswar</div>
+      </div>
+      <div class="testi-slide">
+        <p>"Modern plating, deeply traditional soul. The Chungdi Malai and the Chhena Poda for dessert made this the best meal we've had in the city."</p>
+        <div class="testi-name">Rohit &amp; Priya Sen</div>
+        <div class="testi-role">Anniversary Dinner</div>
+      </div>
+      <div class="testi-slide">
+        <p>"An unforgettable Odia thali experience — warm service, beautiful ambience, and flavors that felt honest and unhurried."</p>
+        <div class="testi-name">Debashish Patra</div>
+        <div class="testi-role">Food Columnist</div>
+      </div>
+      <div class="testi-dots">
+        <span class="tdot active" data-i="0"></span>
+        <span class="tdot" data-i="1"></span>
+        <span class="tdot" data-i="2"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVE -->
+<section id="reserve">
+  <div class="container">
+    <div class="reserve-wrap glass reveal">
+      <div class="reserve-info">
+        <span class="eyebrow">Reservations</span>
+        <h2 style="margin-top:14px;">Come hungry, <em>leave home</em></h2>
+        <p>Tables fill quickly on weekends — reserve ahead for a seamless evening. For large parties or private dining, write to us directly.</p>
+        <div class="info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 12 2a7 7 0 0 1 7 7.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
+          <div><div class="lbl">Address</div><div class="val">2nd Floor, Giridurga Tower, Plot 61,<br>Janpath Road, Kharvela Nagar,<br>Bhubaneswar, Odisha 751001</div></div>
+        </div>
+        <div class="info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <div><div class="lbl">Hours</div><div class="val">Lunch 12:00 – 3:30 PM<br>Dinner 7:00 – 11:00 PM</div></div>
+        </div>
+        <div class="info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4z"/><path d="M4 4l8 8 8-8"/></svg>
+          <div><div class="lbl">Email</div><div class="val">reservations@ruchirasoi.in</div></div>
+        </div>
+      </div>
+      <div class="reserve-form">
+        <form id="reserveForm">
+          <div class="form-row">
+            <div class="field">
+              <input type="text" placeholder=" " required>
+              <label>Full Name</label>
+            </div>
+            <div class="field">
+              <input type="tel" placeholder=" " required>
+              <label>Phone Number</label>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <input type="date" placeholder=" " required>
+              <label>Date</label>
+            </div>
+            <div class="field">
+              <input type="time" placeholder=" " required>
+              <label>Time</label>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <select required>
+                <option value="" disabled selected hidden> </option>
+                <option>1 Guest</option><option>2 Guests</option><option>3–4 Guests</option><option>5+ Guests</option>
+              </select>
+              <label>Party Size</label>
+            </div>
+            <div class="field">
+              <input type="text" placeholder=" ">
+              <label>Special Request</label>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary submit-btn">Confirm Reservation</button>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+          <h3 style="font-size:1.4rem;">Table Requested</h3>
+          <p style="color:var(--cream-dim);font-size:.88rem;margin-top:8px;">We'll confirm your reservation shortly by phone.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="container">
+    <div class="section-head reveal">
+      <svg class="divider-wheel" viewBox="0 0 100 100"><g class="miniWheel"></g></svg>
+      <span class="eyebrow">Find Us</span>
+      <h2>Visit Ruchi Rasoi</h2>
+    </div>
+    <div class="loc-grid reveal reveal-delay-1">
+      <div class="loc-map">
+        <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=2nd+Floor+Giridurga+Tower+Plot+61+Janpath+Road+Kharvela+Nagar+Bhubaneswar+Odisha+751001&output=embed">
+        </iframe>
+      </div>
+      <div class="loc-card glass">
+        <h3>Giridurga Tower</h3>
+        <p style="color:var(--cream-dim);font-size:.92rem;line-height:1.7;margin-bottom:22px;">
+          2nd Floor, Giridurga Tower, Plot 61, Janpath Road,<br>
+          Kharvela Nagar, Bhubaneswar, Odisha 751001<br>
+          <span style="color:var(--gold);">Plus Code: 7RCR+FW Bhubaneswar</span>
+        </p>
+        <div class="hours-row"><span>Monday – Friday</span><span>12:00 PM – 11:00 PM</span></div>
+        <div class="hours-row"><span>Saturday – Sunday</span><span>11:30 AM – 11:30 PM</span></div>
+        <div class="hours-row" style="border-bottom:none;"><span>Valet Parking</span><span>Available</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo"><svg viewBox="0 0 100 100"><g class="navWheel"></g></svg><span>Ruchi Rasoi</span></div>
+        <p>Fine Odia dining in the heart of Bhubaneswar — honest recipes, warm service, and a table that always feels like home.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="#about">Our Story</a>
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reserve">Reservations</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="#location">Janpath Road, Kharvela Nagar</a>
+        <a href="#location">Bhubaneswar, Odisha 751001</a>
+        <a href="mailto:reservations@ruchirasoi.in">reservations@ruchirasoi.in</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; <span id="year"></span> Ruchi Rasoi. All rights reserved.</span>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 9h3V6h-3a3 3 0 0 0-3 3v2H8v3h3v6h3v-6h3l1-3h-4V9a1 1 0 0 1 1-1z"/></svg></a>
+        <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.5 8.5 0 1 1-3.8-7.1L21 3l-1.2 3.6A8.4 8.4 0 0 1 21 11.5z"/><path d="M8 10s0 2 2 4 4 2 4 2"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===== Konark-style spoked wheel generator ===== */
+function drawWheel(target, spokes){
+  const ns='http://www.w3.org/2000/svg';
+  document.querySelectorAll(target).forEach(g=>{
+    const cx=50, cy=50, rOuter=44, rInner=8;
+    const rim=document.createElementNS(ns,'circle');
+    rim.setAttribute('cx',cx);rim.setAttribute('cy',cy);rim.setAttribute('r',rOuter);
+    rim.setAttribute('class','wheel-rim');
+    g.appendChild(rim);
+    const rim2=document.createElementNS(ns,'circle');
+    rim2.setAttribute('cx',cx);rim2.setAttribute('cy',cy);rim2.setAttribute('r',rOuter-6);
+    rim2.setAttribute('class','wheel-rim');
+    rim2.setAttribute('stroke-width','1');
+    g.appendChild(rim2);
+    for(let i=0;i<spokes;i++){
+      const angle=(i/spokes)*Math.PI*2;
+      const x1=cx+Math.cos(angle)*rInner, y1=cy+Math.sin(angle)*rInner;
+      const x2=cx+Math.cos(angle)*(rOuter-6), y2=cy+Math.sin(angle)*(rOuter-6);
+      const line=document.createElementNS(ns,'line');
+      line.setAttribute('x1',x1);line.setAttribute('y1',y1);
+      line.setAttribute('x2',x2);line.setAttribute('y2',y2);
+      line.setAttribute('class','wheel-line');
+      g.appendChild(line);
+    }
+    const hub=document.createElementNS(ns,'circle');
+    hub.setAttribute('cx',cx);hub.setAttribute('cy',cy);hub.setAttribute('r',rInner);
+    hub.setAttribute('class','wheel-hub');
+    g.appendChild(hub);
+  });
+}
+drawWheel('#preWheel',16);
+drawWheel('.navWheel',16);
+drawWheel('#heroWheel',24);
+drawWheel('.miniWheel',12);
+
+/* ===== Preloader ===== */
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('preloader').classList.add('hide'),500);
+});
+
+/* ===== Nav scroll state + mobile toggle ===== */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>40);
+});
+const navLinks=document.getElementById('navLinks');
+const navToggle=document.getElementById('navToggle');
+navToggle.addEventListener('click',()=>{
+  navLinks.classList.toggle('mobile-open');
+  navToggle.classList.toggle('open');
+});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('mobile-open')));
+
+/* ===== Typewriter (human-typing effect) ===== */
+const phrases=[
+  "Slow-cooked Dalma, fresh Rasagola, and stories on every plate.",
+  "A modern table rooted in Odisha's oldest recipes.",
+  "Where Pakhala meets fine dining."
+];
+const tw=document.getElementById('typewriter');
+let pIndex=0, cIndex=0, deleting=false;
+function typeLoop(){
+  const current=phrases[pIndex];
+  if(!deleting){
+    cIndex++;
+    tw.textContent=current.slice(0,cIndex);
+    if(cIndex===current.length){deleting=true;setTimeout(typeLoop,1800);return;}
+  }else{
+    cIndex--;
+    tw.textContent=current.slice(0,cIndex);
+    if(cIndex===0){deleting=false;pIndex=(pIndex+1)%phrases.length;}
+  }
+  setTimeout(typeLoop, deleting?28:48);
+}
+typeLoop();
+
+/* ===== Scroll reveal ===== */
+const revealEls=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:0.15});
+revealEls.forEach(el=>io.observe(el));
+
+/* ===== Menu data + render ===== */
+const menuItems=[
+  {name:"Dahi Baigana",cat:"starter",price:"₹220",img:"1585937421612-70a008356fbe",desc:"Roasted eggplant folded into a tempered yogurt curry with mustard and curry leaf.",tag:"Vegetarian"},
+  {name:"Chungdi Malai",cat:"seafood",price:"₹480",img:"1567620905732-2d1ec7ab7445",desc:"River prawns simmered in coconut milk, a coastal Odia classic.",tag:"Signature"},
+  {name:"Macha Ghanta",cat:"seafood",price:"₹420",img:"1546069901-ba9599a7e63c",desc:"Rohu fish curry slow cooked with mustard oil and panch phutana.",tag:"Signature"},
+  {name:"Mutton Kasha",cat:"mains",price:"₹560",img:"1585032226651-759b368d7246",desc:"Dry-roasted mutton curry, deeply spiced and finished with ghee.",tag:"Spicy"},
+  {name:"Dalma",cat:"mains",price:"₹190",img:"1600891964599-f61ba0e24092",desc:"Lentils and vegetables simmered together, tempered the traditional way.",tag:"Vegetarian"},
+  {name:"Kanika",cat:"mains",price:"₹240",img:"1600335895229-6e75511892c8",desc:"Fragrant temple-style sweet pulao with cashew and raisin.",tag:"Festive"},
+  {name:"Santula",cat:"starter",price:"₹200",img:"1517244683847-7456b63c5969",desc:"Lightly spiced mixed vegetable stew, comfort food of Odisha.",tag:"Vegetarian"},
+  {name:"Pakhala Bhata",cat:"mains",price:"₹180",img:"1414235077428-338989a2e8c0",desc:"Fermented rice served chilled with fried fish and mashed greens.",tag:"Traditional"},
+  {name:"Chhena Poda",cat:"dessert",price:"₹160",img:"1546069901-ba9599a7e63c",desc:"Caramelized baked cottage cheese dessert, Odisha's pride.",tag:"Signature"},
+  {name:"Rasagola",cat:"dessert",price:"₹120",img:"1585937421612-70a008356fbe",desc:"Soft cheese balls in light sugar syrup, served chilled.",tag:"Classic"},
+  {name:"Chhena Gaja",cat:"dessert",price:"₹140",img:"1600891964599-f61ba0e24092",desc:"Fried cottage cheese diamonds glazed in cardamom syrup.",tag:"Sweet"},
+  {name:"Thandai Sherbet",cat:"drinks",price:"₹150",img:"1585032226651-759b368d7246",desc:"Chilled spiced almond milk, a festive Odia refresher.",tag:"Refreshing"},
+];
+const grid=document.getElementById('menuGrid');
+function imgUrl(id){return `https://images.unsplash.com/photo-${id}?q=80&w=700&auto=format&fit=crop`;}
+menuItems.forEach((item,i)=>{
+  const card=document.createElement('div');
+  card.className='menu-card glass show';
+  card.dataset.cat=item.cat;
+  card.style.transitionDelay=(i%3*0.05)+'s';
+  card.innerHTML=`
+    <div class="mc-img"><img src="${imgUrl(item.img)}" alt="${item.name}"></div>
+    <div class="mc-body">
+      <div class="mc-top"><h3>${item.name}</h3><span class="mc-price">${item.price}</span></div>
+      <p>${item.desc}</p>
+      <span class="mc-tag">${item.tag}</span>
+    </div>`;
+  grid.appendChild(card);
+});
+
+/* ===== Menu filter ===== */
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat=btn.dataset.cat;
+    document.querySelectorAll('.menu-card').forEach(card=>{
+      const match = cat==='all' || card.dataset.cat===cat;
+      card.classList.toggle('show', match);
+    });
+  });
+});
+
+/* ===== Testimonial carousel ===== */
+const slides=document.querySelectorAll('.testi-slide');
+const dots=document.querySelectorAll('.tdot');
+let tIndex=0;
+function showSlide(i){
+  slides.forEach(s=>s.classList.remove('active'));
+  dots.forEach(d=>d.classList.remove('active'));
+  slides[i].classList.add('active');
+  dots[i].classList.add('active');
+  tIndex=i;
+}
+dots.forEach(d=>d.addEventListener('click',()=>showSlide(parseInt(d.dataset.i))));
+setInterval(()=>showSlide((tIndex+1)%slides.length),5500);
+
+/* ===== Reservation form ===== */
+document.getElementById('reserveForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  this.style.display='none';
+  document.getElementById('formSuccess').classList.add('show');
+});
+
+/* ===== Hero parallax on mouse move ===== */
+const heroBgImg=document.querySelector('.hero-bg img');
+document.querySelector('.hero').addEventListener('mousemove',(e)=>{
+  const x=(e.clientX/window.innerWidth-0.5)*14;
+  const y=(e.clientY/window.innerHeight-0.5)*14;
+  heroBgImg.style.transform=`scale(1.08) translate(${x}px, ${y}px)`;
+});
+
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
